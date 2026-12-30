@@ -1,6 +1,6 @@
 {
   "_available": {
-    "lastSync": "2026-11-20T06:41:33.722Z",
+    "lastSync": "2026-12-29T08:00:35.018Z",
     "models": {
       "qwen3:0.6b": {
         "name": "qwen3:0.6b",
@@ -26,13 +26,13 @@
         "name": "geometrid:latest",
         "size": 5629116807
       },
-      "cicero-sharp:latest": {
-        "name": "cicero-sharp:latest",
-        "size": 5629110056
-      },
       "ornith:latest": {
         "name": "ornith:latest",
         "size": 5629110568
+      },
+      "cicero-sharp:latest": {
+        "name": "cicero-sharp:latest",
+        "size": 5629110056
       },
       "qwen2.5:7b": {
         "name": "qwen2.5:7b",
@@ -97,7 +97,7 @@
     }
   },
   "_meta": {
-    "description": "Role to model mapping for Pixel Office. Roles map to Ollama local models by default; NVIDIA cloud used as fallback for executive reasoning. The _available section is auto-synced from a running 'ollama list'.",
+    "description": "Role to model mapping for Pixel Office. Roles map to Ollama local models by default; executive falls back to ollama cloud free model (kimi-k2.6:cloud). No paid cloud providers used (cost guard 2026-12-19). The _available section is auto-synced from a running 'ollama list'.",
     "sync_policy": "Auto-synced every 60s by server/services/modelRegistry.ts. Manual edits to role config are preserved; _available is overwritten on sync."
   },
   "clerk": {
@@ -111,13 +111,13 @@
     "use_case": "quick_transitions"
   },
   "executive": {
-    "model_name": "gemma4:31b-cloud",
+    "model_name": "qwen2.5:7b",
     "provider": "ollama",
     "use_case": "reasoning_delegation"
   },
   "executive_fallback": {
-    "model_name": "deepseek-ai/deepseek-v3.1-terminus",
-    "provider": "nvidia",
+    "model_name": "kimi-k2.6:cloud",
+    "provider": "ollama",
     "use_case": "reasoning_delegation"
   },
   "fallback": {

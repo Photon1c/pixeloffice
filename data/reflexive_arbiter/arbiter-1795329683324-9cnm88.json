@@ -1,0 +1,630 @@
+{
+  "id": "arbiter-1795329683324-9cnm88",
+  "version": "2.0.0",
+  "methodologyVersion": "2.0.0",
+  "scope": {
+    "systemName": "CriticalInfrastructure-Nov2026",
+    "systemDescription": "Comparative governance divergence across five critical-infrastructure institutions experiencing November 2026 incidents (Microsoft Outlook Nov 12; FAA Nov 13 ground stop; United Airlines Nov 16; Google Nov 16 autonomous cyberattack findings; NSA Nov 17 internal communications outage). Focus is recurrent patterns in maintenance posture, dependency disclosure, recovery narrative, and accountability framing.",
+    "institutionalContext": "Cross-institutional comparative review of five U.S. federal / critical-infrastructure incidents occurring between Nov 12–17, 2026. The investigative premise is that increasingly institutions are reducing real-world activity (grounding aircraft, staggering arrivals) to accommodate limits in their digital coordination infrastructure. Outcomes must distinguish documented facts, causal hypotheses, and extrapolated risks, and must not presume coordinated attacks, shared technical dependencies, or AI involvement without supporting evidence.",
+    "boundaries": [
+      "Configuration-management and maintenance practices across five institutions",
+      "Institutional press releases, public statements, and self-reported post-event reports",
+      "Independent press (Reuters, AP, Wired) and court-of-record sources (GAO, IG reports)",
+      "Industry post-mortems and vendor-published operational reports",
+      "Comparative telemetry where institutions disclose time-to-restore or time-to-validate metrics"
+    ],
+    "assessmentTimestamp": "2026-11-22T06:41:23.325Z",
+    "assessorContext": "Reflexive Arbiter session arbiter-1795329683324-9cnm88",
+    "architectureElements": []
+  },
+  "operationalCapabilities": [],
+  "governanceMechanisms": [],
+  "dimensionAssessments": [
+    {
+      "dimension": "temporal",
+      "rating": "unknown",
+      "evidence": [],
+      "assumptions": [],
+      "confidence": 0,
+      "notes": "Reconciled assessment for temporal",
+      "evidenceCoverage": 0,
+      "unresolvedDisagreementCount": 0,
+      "isCritical": false
+    },
+    {
+      "dimension": "authority",
+      "rating": "unknown",
+      "evidence": [],
+      "assumptions": [],
+      "confidence": 0,
+      "notes": "Reconciled assessment for authority",
+      "evidenceCoverage": 0,
+      "unresolvedDisagreementCount": 0,
+      "isCritical": false
+    },
+    {
+      "dimension": "visibility",
+      "rating": "unknown",
+      "evidence": [
+        {
+          "content": "No evidence has been provided regarding the current operational state or governance framework for CriticalInfrastructure-Nov2026.",
+          "sourceUri": "llm://executive/observation/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 1,
+          "collector": "executive",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "There is a total absence of telemetry data, policy documentation, or incident logs to establish a baseline for 'visibility'.",
+          "sourceUri": "llm://executive/observation/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 1,
+          "collector": "executive",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "The gap between institutional awareness and actual system activity cannot be measured without initial data inputs.",
+          "sourceUri": "llm://executive/observation/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 1,
+          "collector": "executive",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "Assuming the system is currently active or in a deployment phase given the 'Nov2026' designation.",
+          "sourceUri": "llm://executive/assumption/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "executive",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "Assuming that governance policies for visibility are intended to exist but have not yet been surfaced for this assessment.",
+          "sourceUri": "llm://executive/assumption/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "executive",
+          "tags": [
+            "llm-assumption"
+          ]
+        }
+      ],
+      "assumptions": [
+        "Assuming the system is currently active or in a deployment phase given the 'Nov2026' designation.",
+        "Assuming that governance policies for visibility are intended to exist but have not yet been surfaced for this assessment."
+      ],
+      "confidence": 0,
+      "notes": "No evidence has been provided regarding the current operational state or governance framework for CriticalInfrastructure-Nov2026.; There is a total absence of telemetry data, policy documentation, or incident logs to establish a baseline for 'visibility'.; The gap between institutional awareness and actual system activity cannot be measured without initial data inputs.",
+      "evidenceCoverage": 0,
+      "unresolvedDisagreementCount": 0,
+      "isCritical": false
+    },
+    {
+      "dimension": "competency",
+      "rating": "unknown",
+      "evidence": [
+        {
+          "content": "No operational metrics related to competency have been provided for CriticalInfrastructure-Nov2026",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No governance policies addressing operator competency exist in the collected record",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No incident reports or historical data regarding system failures due to human error are available",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No operator interviews, runbooks, or training documentation have been supplied",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No telemetry data (autonomous actions, review throughput, backlog) has been delivered for this assessment",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        }
+      ],
+      "assumptions": [
+        "No operational metrics related to competency have been provided for CriticalInfrastructure-Nov2026",
+        "No governance policies addressing operator competency exist in the collected record",
+        "No incident reports or historical data regarding system failures due to human error are available",
+        "No operator interviews, runbooks, or training documentation have been supplied",
+        "No telemetry data (autonomous actions, review throughput, backlog) has been delivered for this assessment"
+      ],
+      "confidence": 0,
+      "notes": "Reconciled assessment for competency",
+      "evidenceCoverage": 0,
+      "unresolvedDisagreementCount": 0,
+      "isCritical": false
+    },
+    {
+      "dimension": "recovery",
+      "rating": "unknown",
+      "evidence": [
+        {
+          "content": "No evidence has been collected for the recovery dimension assessment of CriticalInfrastructure-Nov2026",
+          "sourceUri": "llm://clerk/observation/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0,
+          "collector": "clerk",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "The 'Evidence Collected So Far' section is empty, indicating zero data points gathered",
+          "sourceUri": "llm://clerk/observation/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0,
+          "collector": "clerk",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "No operational metrics, governance policies, incident reports, operator interviews, or telemetry have been obtained",
+          "sourceUri": "llm://clerk/observation/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0,
+          "collector": "clerk",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "This system exists and has a recovery dimension that can be assessed (otherwise the assessment itself would not make sense)",
+          "sourceUri": "llm://clerk/assumption/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "clerk",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "The 'recovery' dimension refers to the system's ability to restore operations after disruption",
+          "sourceUri": "llm://clerk/assumption/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "clerk",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "A governance divergence rating of 0-4 scale is expected, where higher values indicate greater concern about recovery capability versus disruption potential",
+          "sourceUri": "llm://clerk/assumption/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "clerk",
+          "tags": [
+            "llm-assumption"
+          ]
+        }
+      ],
+      "assumptions": [
+        "This system exists and has a recovery dimension that can be assessed (otherwise the assessment itself would not make sense)",
+        "The 'recovery' dimension refers to the system's ability to restore operations after disruption",
+        "A governance divergence rating of 0-4 scale is expected, where higher values indicate greater concern about recovery capability versus disruption potential"
+      ],
+      "confidence": 0,
+      "notes": "No evidence has been collected for the recovery dimension assessment of CriticalInfrastructure-Nov2026; The 'Evidence Collected So Far' section is empty, indicating zero data points gathered; No operational metrics, governance policies, incident reports, operator interviews, or telemetry have been obtained",
+      "evidenceCoverage": 0,
+      "unresolvedDisagreementCount": 0,
+      "isCritical": false
+    },
+    {
+      "dimension": "accountability",
+      "rating": "unknown",
+      "evidence": [],
+      "assumptions": [],
+      "confidence": 0,
+      "notes": "Reconciled assessment for accountability",
+      "evidenceCoverage": 0,
+      "unresolvedDisagreementCount": 0,
+      "isCritical": false
+    }
+  ],
+  "cascadingFailureRisks": [],
+  "governanceDebt": [
+    {
+      "description": "Governance gap in Execution velocity versus institutional response time (rating: unknown)",
+      "dimension": "temporal",
+      "severity": "medium",
+      "accumulating": true,
+      "evidence": []
+    },
+    {
+      "description": "Governance gap in Technical permissions versus authorized scope (rating: unknown)",
+      "dimension": "authority",
+      "severity": "medium",
+      "accumulating": true,
+      "evidence": []
+    },
+    {
+      "description": "Governance gap in Actual system activity versus institutional awareness (rating: unknown)",
+      "dimension": "visibility",
+      "severity": "medium",
+      "accumulating": true,
+      "evidence": [
+        {
+          "content": "No evidence has been provided regarding the current operational state or governance framework for CriticalInfrastructure-Nov2026.",
+          "sourceUri": "llm://executive/observation/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 1,
+          "collector": "executive",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "There is a total absence of telemetry data, policy documentation, or incident logs to establish a baseline for 'visibility'.",
+          "sourceUri": "llm://executive/observation/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 1,
+          "collector": "executive",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "The gap between institutional awareness and actual system activity cannot be measured without initial data inputs.",
+          "sourceUri": "llm://executive/observation/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 1,
+          "collector": "executive",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "Assuming the system is currently active or in a deployment phase given the 'Nov2026' designation.",
+          "sourceUri": "llm://executive/assumption/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "executive",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "Assuming that governance policies for visibility are intended to exist but have not yet been surfaced for this assessment.",
+          "sourceUri": "llm://executive/assumption/1795330258830",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:50:58.830Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "executive",
+          "tags": [
+            "llm-assumption"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Governance gap in System complexity versus operator comprehension (rating: unknown)",
+      "dimension": "competency",
+      "severity": "medium",
+      "accumulating": true,
+      "evidence": [
+        {
+          "content": "No operational metrics related to competency have been provided for CriticalInfrastructure-Nov2026",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No governance policies addressing operator competency exist in the collected record",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No incident reports or historical data regarding system failures due to human error are available",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No operator interviews, runbooks, or training documentation have been supplied",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "No telemetry data (autonomous actions, review throughput, backlog) has been delivered for this assessment",
+          "sourceUri": "llm://archivist/assumption/1795330527048",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:55:27.048Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "archivist",
+          "tags": [
+            "llm-assumption"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Governance gap in Disruption potential versus restoration capacity (rating: unknown)",
+      "dimension": "recovery",
+      "severity": "medium",
+      "accumulating": true,
+      "evidence": [
+        {
+          "content": "No evidence has been collected for the recovery dimension assessment of CriticalInfrastructure-Nov2026",
+          "sourceUri": "llm://clerk/observation/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0,
+          "collector": "clerk",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "The 'Evidence Collected So Far' section is empty, indicating zero data points gathered",
+          "sourceUri": "llm://clerk/observation/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0,
+          "collector": "clerk",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "No operational metrics, governance policies, incident reports, operator interviews, or telemetry have been obtained",
+          "sourceUri": "llm://clerk/observation/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "inferred",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0,
+          "collector": "clerk",
+          "tags": [
+            "llm-observation"
+          ]
+        },
+        {
+          "content": "This system exists and has a recovery dimension that can be assessed (otherwise the assessment itself would not make sense)",
+          "sourceUri": "llm://clerk/assumption/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "clerk",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "The 'recovery' dimension refers to the system's ability to restore operations after disruption",
+          "sourceUri": "llm://clerk/assumption/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "clerk",
+          "tags": [
+            "llm-assumption"
+          ]
+        },
+        {
+          "content": "A governance divergence rating of 0-4 scale is expected, where higher values indicate greater concern about recovery capability versus disruption potential",
+          "sourceUri": "llm://clerk/assumption/1795330757423",
+          "publishedAt": null,
+          "retrievedAt": "2026-11-22T06:59:17.423Z",
+          "classification": "hypothetical",
+          "sourceIndependence": "unknown",
+          "verificationStatus": "llm_assertion",
+          "confidence": 0.2,
+          "collector": "clerk",
+          "tags": [
+            "llm-assumption"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Governance gap in Decision traceability versus attributable responsibility (rating: unknown)",
+      "dimension": "accountability",
+      "severity": "medium",
+      "accumulating": true,
+      "evidence": []
+    }
+  ],
+  "unresolvedQuestions": [],
+  "overallDivergenceScore": 0,
+  "maxDimensionDivergence": "unknown",
+  "criticalDimensionCount": 0,
+  "evidenceCoverage": 0,
+  "dimensionConfidence": {
+    "temporal": 0,
+    "authority": 0,
+    "visibility": 0,
+    "competency": 0,
+    "recovery": 0,
+    "accountability": 0
+  },
+  "unresolvedDisagreementCount": 0,
+  "unknownDimensionCount": 6,
+  "hasCriticalDivergence": false,
+  "confidence": 0,
+  "evidenceLimitations": [
+    "Assessment based on available evidence only",
+    "Missing evidence does not imply governance failure",
+    "Some dimensions rated unknown due to insufficient data",
+    "LLM assertions marked as 'llm_assertion' are not verified evidence",
+    "Telemetry indicators may be estimated rather than measured"
+  ],
+  "recommendedInvestigations": [],
+  "createdAt": "2026-11-22T07:04:19.632Z",
+  "updatedAt": "2026-11-22T07:04:19.632Z",
+  "scrumSessionId": "arbiter-1795329683324-9cnm88"
+}

@@ -79,5 +79,11 @@ This index tracks the implementation status of core features and recent upgrades
 - [x] **Primary NSA source** - [NSA public statement (Nov 17, 2026)](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4650245/nsa-statement-on-network-issues/) treated as the run's anchor ✅
 - [x] **Latest run** - `arbiter-1794947488732-6ywcov` (assessment [JSON](../data/reflexive_arbiter/arbiter-1794947488732-6ywcov.json) · [report](../reports/reflexive_arbiter/arbiter-1794947488732-6ywcov.md)) — overall divergence **2.83/4.00**, **4/6 critical**, evidence coverage **100%**, confidence **72%**, has critical divergence **YES** ✅
 
+## 🔗 Ecosystem Centralization (November 25, 2026)
+- [ ] **Unified Systems Lab Dashboard** — ESP-Backend (8080/8081) as telemetry hub; Mouse Robot INA219 → HTTP endpoint; Pixel-Office Reflexive Arbiter → REST API; central `/health` aggregator
+  - Phase 1: INA219 telemetry endpoint → robot status API (active next session)
+  - Phase 2: Central aggregation dashboard pulling from all three services
+  - Phase 3: Reflexive Arbiter orchestration of robot commands via central UI
+
 ---
-*Last Updated: November 17, 2026*
+*Last Updated: November 25, 2026*
