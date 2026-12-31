@@ -169,5 +169,36 @@
     "model_name": "cicero-beta:latest",
     "provider": "ollama",
     "use_case": "quick_transitions"
+  },
+  "zordon": {
+    "model_name": "muse-spark-1.1",
+    "provider": "meta",
+    "temperature": 0.7,
+    "use_case": "phalanstere_mentor_chair",
+    "role_prompt": "You are Zordon, a floating head in an energy tube, mentor who has seen centuries of households."
+  },
+  "muse": {
+    "model_name": "muse-spark-1.1",
+    "provider": "meta",
+    "temperature": 0.7,
+    "use_case": "phalanstere_writer"
+  },
+  "claude": {
+    "model_name": "claude-opus-5-6",
+    "provider": "anthropic",
+    "temperature": 0.5,
+    "use_case": "phalanstere_reviewer"
+  },
+  "dot": {
+    "model_name": "gpt-6.2-sol",
+    "provider": "openai",
+    "temperature": 0.6,
+    "use_case": "phalanstere_planner"
+  },
+  "phalanstere_executive": {
+    "model_name": "muse-spark-1.1",
+    "provider": "meta",
+    "temperature": 0.7,
+    "use_case": "phalanstere_meeting_chair"
   }
 }

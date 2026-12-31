@@ -286,6 +286,69 @@ export async function callChatModelForRole(role: RoleId, messages: any[], option
   
   const promptContent = messages.map(m => m.content).join("\n");
   
+  if (config.provider === "meta" || effectiveModel.startsWith("muse-") || effectiveModel.includes("muse-spark")) {
+    // Meta direct API: https://api.meta.ai/v1/responses (see agent-phalanstere/docs/muse-example-api.py)
+    // Uses MODEL_API_KEY / MUSE_API_KEY / META_API_KEY
+    const metaKey = process.env.MUSE_API_KEY || process.env.MODEL_API_KEY || process.env.META_API_KEY || process.env.LLAMA_API_KEY || "";
+    if (!metaKey) throw new Error("Meta API key not set (MUSE_API_KEY / MODEL_API_KEY)");
+    const base = process.env.META_BASE_URL || process.env.MODEL_BASE_URL || "https://api.meta.ai/v1";
+    const url = `${base.replace(/\/+$/, "")}/responses`;
+
+    // Build Responses API input
+    const instructions = messages.find((m: any) => m.role === "system")?.content || "";
+    const input = messages.filter((m: any) => m.role !== "system").map((m: any) => {
+      const role = m.role === "assistant" ? "assistant" : "user";
+      const ct = String(m.content || "");
+      return role === "assistant"
+        ? { role, content: [{ type: "output_text", text: ct }] }
+        : { role, content: [{ type: "input_text", text: ct }] };
+    });
+
+    let modelName = effectiveModel;
+    if (modelName.startsWith("meta/")) modelName = modelName.slice(5); // api.meta.ai expects bare name
+
+    const payload: any = {
+      model: modelName,
+      input,
+      stream: false,
+      ...(instructions ? { instructions: String(instructions) } : {}),
+      ...(options.temperature != null ? { temperature: options.temperature } : {}),
+    };
+
+    const startTime = Date.now();
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${metaKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    const latencyMs = Date.now() - startTime;
+
+    if (!response.ok) {
+      const txt = await response.text().catch(() => "");
+      console.error(`[Office-Chat][Meta] Role=${config.role}, Model=${modelName}, Latency=${latencyMs}ms, Status=${response.status}, Body=${txt.slice(0,500)}`);
+      throw new Error(`Meta chat failed: ${response.status} ${txt.slice(0,200)}`);
+    }
+
+    const result = await response.json();
+    // Parse output_text from output array
+    let text = "";
+    for (const item of result.output || []) {
+      if (item.type === "message" && item.role === "assistant") {
+        for (const c of item.content || []) if (c.type === "output_text") text += c.text || "";
+      }
+    }
+    if (!text) {
+      for (const item of result.output || []) for (const c of item.content || []) if (c.text) text += c.text;
+    }
+
+    console.log(`[Office-Chat][Meta] Role=${config.role}, Model=${modelName}, Latency=${latencyMs}ms, Success=True`);
+    return { message: { content: text, role: "assistant" }, model: result.model || modelName, usage: result.usage, latencyMs };
+  }
+
   if (config.provider === "ollama") {
     const url = `${config.endpoint}/api/chat`;
     const payload = {

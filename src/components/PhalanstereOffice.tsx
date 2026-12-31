@@ -3,6 +3,9 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { phalanstereToPixelOfficeRooms } from '../utils/phalanstere/pixelOfficeAdapter';
+import { PhalanstereMemoryPanel } from './PhalanstereMemoryPanel';
+import { globalTurnQueue } from '../utils/phalanstere/turnTaking';
+import { addMemory } from '../utils/phalanstere/memory';
 import { examplePhalanstereConfig } from '../utils/phalanstere/phalanstereAdapter';
 import { normalize } from '../utils/phalanstere/config';
 
@@ -244,7 +247,9 @@ export function PhalanstereOffice({ rawConfig, onConfigChange }: Props) {
         <canvas ref={canvasRef} width={1200} height={800} onClick={handleCanvasClick} style={{ width: '100%', border: '1px solid #333', background: '#050814', cursor: 'pointer' }} />
         <p style={{ fontSize: 12, opacity: 0.6 }}>Click an agent to select. Zordon glows blue, has energy tube. Building: {parsed?.layout?.dims?.floors} floors, {parsed?.layout?.dims?.centralBays} central bays, {parsed?.layout?.dims?.wingBays} wing bays. Total rooms: {parsed ? Object.keys(parsed.layout.rooms).length : 0}</p>
       </div>
-      <div style={{ width: 320, maxHeight: '80vh', overflow: 'auto', fontSize: 12, background: '#0a1023', padding: 12, borderRadius: 8 }}>
+      <div style={{ width: 360, maxHeight: '80vh', overflow: 'auto', fontSize: 12, background: '#0a1023', padding: 12, borderRadius: 8 }}>
+        <PhalanstereMemoryPanel seed="pixel-phalanstere-office" />
+        <hr style={{ margin: '12px 0', opacity: 0.2 }} />
         <h3>Config</h3>
         <textarea value={configText} onChange={e => setConfigText(e.target.value)} rows={20} style={{ width: '100%', fontFamily: 'monospace', fontSize: 10 }} />
         {error && <p style={{ color: 'orange' }}>{error}</p>}
