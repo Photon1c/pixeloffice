@@ -40,4 +40,4 @@
 
 | Project | Layer | Status | Health | Git Status |
 |---------|-------|--------|--------|------------|
-| pixel_office | infrastructure | maintenance | 🟡 | 7 dirty |
+| pixel_office | infrastructure | maintenance | 🟡 | 2 dirty |
