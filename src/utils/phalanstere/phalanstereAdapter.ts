@@ -178,6 +178,7 @@ export function examplePhalanstereConfig() {
       { name: 'Zordon', provider: 'meta', model: 'muse-spark-1.1', count: 1, temperature: 0.7, home: 'L1-1', near: ['library', 'meeting'], role: 'You are Zordon, a floating head in an energy tube, mentor who has seen centuries of households.' },
       { name: 'DeepSeek', provider: 'deepseek', model: 'deepseek-chat', count: 1, near: ['workshop'], role: 'Contrast test: reasoning-out-loud vs turn-taking, blackboard discipline, and whisper use.' },
       { name: 'Qwen', provider: 'qwen', model: 'qwen2.5-72b-instruct', count: 1, near: ['breakroom', 'workshop'], role: 'Bloc test: reunites trash-can duo indoors with DeepSeek; watch whisper patterns and voting.' },
+      { name: 'Llama', provider: 'llama', model: 'llama-3.3-70b-instruct', count: 1, near: ['library', 'conservatory', 'meeting'], role: 'Alley diplomacy: Meta elder, bridge between frontier founders and open-weights wing.' },
     ],
   };
 }
