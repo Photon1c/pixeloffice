@@ -5,6 +5,7 @@ import CriminologyLab from "./components/CriminologyLab";
 import AdminAssistant from "./components/AdminAssistant";
 import StockForecasts from "./components/StockForecasts";
 import { PhalansterePanel } from "./components/PhalansterePanel";
+import { PhalanstereOffice } from "./components/PhalanstereOffice";
 
 type ViewType = "main" | "criminology" | "admin" | "stocks" | "budgeting" | "phalanstere";
 
