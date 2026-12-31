@@ -36,6 +36,26 @@ export function loadMemory(seed: string): MemoryEntry[] {
   return Array.isArray(arr) ? arr.slice(-MAX) : [];
 }
 
+export async function loadSeedMemoryFromPhalanstere(): Promise<MemoryEntry[]> {
+  try {
+    const res = await fetch('https://photon1c.github.io/agent-phalanstere/seed-memory.json', { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+
+export async function seedIfEmpty(seed: string): Promise<MemoryEntry[]> {
+  const existing = loadMemory(seed);
+  if (existing.length) return existing;
+  const remote = await loadSeedMemoryFromPhalanstere();
+  if (remote.length) {
+    for (const e of remote) addMemory(seed, e);
+    return loadMemory(seed);
+  }
+  return existing;
+}
+
 export function saveMemory(seed: string, entries: MemoryEntry[]) {
   saveRaw(KEY(seed), entries.slice(-MAX));
 }

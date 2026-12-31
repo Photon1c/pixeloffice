@@ -2,11 +2,12 @@
 // Zordon's #1 memory that sticks, #2 turn-taking, #3 side channels, #4 tools/limits
 
 import React, { useEffect, useState } from 'react';
-import { loadMemory, addMemory, clearMemory, memorySummary, loadDoc, saveDoc, MemoryEntry } from '../utils/phalanstere/memory';
+import { loadMemory, addMemory, clearMemory, memorySummary, loadDoc, saveDoc, MemoryEntry, seedIfEmpty } from '../utils/phalanstere/memory';
 import { globalTurnQueue } from '../utils/phalanstere/turnTaking';
 
 export function PhalanstereMemoryPanel({ seed = 'pixel-office-phalanstere' }: { seed?: string }) {
   const [entries, setEntries] = useState<MemoryEntry[]>(() => loadMemory(seed));
+  useEffect(() => { seedIfEmpty(seed).then(setEntries); }, [seed]);
   const [doc, setDoc] = useState(() => loadDoc(seed));
   const [text, setText] = useState('');
   const [type, setType] = useState<'note' | 'decision' | 'meeting'>('decision');
