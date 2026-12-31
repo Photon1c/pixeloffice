@@ -15,6 +15,10 @@ import YouTubePlayer from "./YouTubePlayer";
 import CalendarPanel from "./CalendarPanel";
 import InventoryWorkflowDemo from "./InventoryWorkflowDemo";
 import { getPeriodForHour } from "../utils/schedule";
+import { phalanstereToPixelOfficeRooms } from "../utils/phalanstere/pixelOfficeAdapter";
+import { examplePhalanstereConfig } from "../utils/phalanstere/phalanstereAdapter";
+import { drawPhalanstereRooms } from "../utils/phalanstere/drawPhalanstere";
+import { phalanstereAgentsToPixelAgents } from "../utils/phalanstere/pixelAgents";
 import {
   INITIAL_AGENTS,
   updateAgentPosition,
@@ -134,6 +138,11 @@ export default function PixelOffice({ config = {} }: PixelOfficeProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [showMobileSidebar, setShowMobileSidebar] = useState(true);
   const [showRightPanel, setShowRightPanel] = useState(true);
+  const [phalanstereMode, setPhalanstereMode] = useState(false);
+  const [phalanstereLayout, setPhalanstereLayout] = useState<any>(null);
+  const [phalanstereAgents, setPhalanstereAgents] = useState<any>(null);
+  const phalanstereModeRef = useRef(phalanstereMode);
+  const phalanstereLayoutRef = useRef<any>(null);
   
   useEffect(() => {
     const checkMobile = () => {
@@ -647,6 +656,36 @@ export default function PixelOffice({ config = {} }: PixelOfficeProps) {
       clearInterval(interval);
     };
   }, []);
+
+  // Keep refs in sync for render loop (which has empty deps)
+  useEffect(() => { phalanstereModeRef.current = phalanstereMode; }, [phalanstereMode]);
+  useEffect(() => { phalanstereLayoutRef.current = phalanstereLayout; }, [phalanstereLayout]);
+
+  // Phalanstère mode: load example config and convert to 2D rooms + agents
+  useEffect(() => {
+    if (!phalanstereMode) {
+      setPhalanstereLayout(null);
+      setPhalanstereAgents(null);
+      return;
+    }
+    try {
+      const raw = examplePhalanstereRaw();
+      const layout = phalanstereToPixelOfficeRooms(raw);
+      setPhalanstereLayout(layout);
+      const pixAgents = phalanstereAgentsToPixelAgents(layout.agents, layout.rooms);
+      setPhalanstereAgents(pixAgents);
+      // Replace agents with Phalanstère roster
+      setAgents(pixAgents.map((a: any, i: number) => ({
+        ...a,
+        x: 100 + (i % 5) * 200,
+        y: 100 + Math.floor(i / 5) * 200,
+        targetX: 100 + (i % 5) * 200,
+        targetY: 100 + Math.floor(i / 5) * 200,
+      })));
+    } catch (e) {
+      console.error('Failed to load Phalanstère layout', e);
+    }
+  }, [phalanstereMode]);
 
   // Entrance animation: stagger agents walking to desks
   useEffect(() => {
@@ -1449,23 +1488,29 @@ export default function PixelOffice({ config = {} }: PixelOfficeProps) {
       const scale = obsMode ? baseScale * 2 : baseScale; // OBS mode: 2x zoom
       ctx.scale(scale, scale);
 
-      drawFloor(ctx);
-      drawWalls(ctx);
-      drawLobby(ctx);
-      drawArchives(ctx);
-      drawSpecialistSuite(ctx);
-      drawConferenceRoom(ctx);
-      
-      const leslieclaw = currentAgents.find(a => a.id === "leslieclaw");
-      drawBossOffice(ctx, leslieclaw?.visibility);
-      drawSherlockOffice(ctx);
-     
-      drawKitchen(ctx);
-      drawMissionControl(ctx);
-      drawDataNodes(ctx);
-      drawCubicles(ctx);
-      drawLounge(ctx);
-      drawPlants(ctx);
+      if (phalanstereModeRef.current && phalanstereLayoutRef.current) {
+        // Phalanstère 2D mode: keep pixel look but render customizable building + Zordon tube
+        const pl = phalanstereLayoutRef.current;
+        drawPhalanstereRooms(ctx, pl.rooms, pl.objects, timestamp / 1000);
+      } else {
+        drawFloor(ctx);
+        drawWalls(ctx);
+        drawLobby(ctx);
+        drawArchives(ctx);
+        drawSpecialistSuite(ctx);
+        drawConferenceRoom(ctx);
+        
+        const leslieclaw = currentAgents.find(a => a.id === "leslieclaw");
+        drawBossOffice(ctx, leslieclaw?.visibility);
+        drawSherlockOffice(ctx);
+       
+        drawKitchen(ctx);
+        drawMissionControl(ctx);
+        drawDataNodes(ctx);
+        drawCubicles(ctx);
+        drawLounge(ctx);
+        drawPlants(ctx);
+      }
 
       currentAgents.forEach((agent) => drawDeskItem(ctx, agent));
 
@@ -1625,6 +1670,37 @@ export default function PixelOffice({ config = {} }: PixelOfficeProps) {
         <div style={{ marginBottom: '16px' }}>
           <button style={{...styles.paramsToggle, background: showChat ? '#1a2a2a' : '#0a0a12'}} onClick={() => setShowChat(!showChat)}>
             {showChat ? "▼ Chat" : "▶ Chat"}
+          </button>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', padding: '8px 10px', background: phalanstereMode ? '#1a2a3a' : '#0f1520', border: `1px solid ${phalanstereMode ? '#2f8fe8' : '#1b2333'}`, borderRadius: '6px' }}>
+          <div>
+            <div style={{ fontSize: '11px', color: phalanstereMode ? '#7fd7ff' : '#a0a0b0', fontWeight: 600 }}>🏠 Phalanstère Mode</div>
+            <div style={{ fontSize: '8px', color: '#6c757d', marginTop: '2px' }}>{phalanstereMode ? '2D look + customizable building & multiagents' : 'Switch to Phalanstère layout (Zordon tube)'}</div>
+          </div>
+          <button
+            onClick={() => setPhalanstereMode(!phalanstereMode)}
+            style={{
+              width: '40px',
+              height: '22px',
+              borderRadius: '11px',
+              border: 'none',
+              cursor: 'pointer',
+              background: phalanstereMode ? '#2f8fe8' : '#333',
+              position: 'relative',
+              transition: 'background 0.2s ease',
+            }}
+          >
+            <div style={{
+              width: '18px',
+              height: '18px',
+              borderRadius: '50%',
+              background: 'white',
+              position: 'absolute',
+              top: '2px',
+              left: phalanstereMode ? '20px' : '2px',
+              transition: 'left 0.2s ease',
+            } as any} />
           </button>
         </div>
 
