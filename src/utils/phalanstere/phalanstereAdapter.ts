@@ -176,6 +176,7 @@ export function examplePhalanstereConfig() {
       { name: 'Woolly', provider: 'ollama', model: 'llama3.2', count: 2, role: 'Handles private notes that stay on this machine.' },
       { name: 'Muse', provider: 'meta', model: 'muse-spark-1.1', count: 1, role: 'Writes drafts, rewrites, and finds the right tone.' },
       { name: 'Zordon', provider: 'meta', model: 'muse-spark-1.1', count: 1, temperature: 0.7, home: 'L1-1', near: ['library', 'meeting'], role: 'You are Zordon, a floating head in an energy tube, mentor who has seen centuries of households.' },
+      { name: 'DeepSeek', provider: 'deepseek', model: 'deepseek-chat', count: 1, near: ['workshop'], role: 'Contrast test: reasoning-out-loud vs turn-taking, blackboard discipline, and whisper use.' },
     ],
   };
 }
