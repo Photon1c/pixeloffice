@@ -182,6 +182,7 @@ export function examplePhalanstereConfig() {
       { name: 'GLM', provider: 'glm', model: 'z-ai/glm-5.3', count: 1, near: ['library', 'workshop', 'conservatory'], home: 'R1-0', role: 'Wing completion with GLM, inherits does the open-weights wing cohere test. Open-weights faction internal politics, Zhipu. Without Kimi, tests whether open-weights wing coheres.' },
       { name: 'Nova', provider: 'amazon', model: 'amazon/nova-pro-v1', count: 1, near: ['utility', 'kitchen', 'servers'], home: 'L0-0', via: 'openrouter', role: 'Logistics test: quietly runs deliveries, rota, and shared doc.' },
       { name: 'MiniMax', provider: 'minimax', model: 'MiniMax-Text-01', count: 1, near: ['music', 'conservatory'], home: 'C2-3', via: 'openrouter', role: 'Media/consent test: video kid, music room. You create video and music, house must develop recording norms and consent.' },
+      { name: 'Copilot', provider: 'copilot', model: 'copilot-chat', count: 1, near: ['workshop', 'library'], home: 'C0-4', via: 'openrouter', role: 'Late frontier arrival: autocomplete test against established house norms.' },
       { name: 'Beam', provider: 'beam', model: 'reflection-beam', count: 1, near: ['library', 'conservatory'], home: 'L1-0', role: 'Experiment resident — text-only, Apache 2.0, no multimodal showing off; the other half of the Beam-vs-Mistral comparison. Test is house culture, not capability.' },
     ],
   };
