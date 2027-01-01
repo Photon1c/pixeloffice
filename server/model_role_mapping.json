@@ -1,6 +1,6 @@
 {
   "_available": {
-    "lastSync": "2027-01-01T08:18:55.213Z",
+    "lastSync": "2027-01-01T08:39:55.221Z",
     "models": {
       "llama3.2:latest": {
         "name": "llama3.2:latest",
@@ -30,13 +30,13 @@
         "name": "geometrid:latest",
         "size": 5629116807
       },
-      "cicero-sharp:latest": {
-        "name": "cicero-sharp:latest",
-        "size": 5629110056
-      },
       "ornith:latest": {
         "name": "ornith:latest",
         "size": 5629110568
+      },
+      "cicero-sharp:latest": {
+        "name": "cicero-sharp:latest",
+        "size": 5629110056
       },
       "qwen2.5:7b": {
         "name": "qwen2.5:7b",
