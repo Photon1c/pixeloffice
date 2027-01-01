@@ -180,6 +180,7 @@ export function examplePhalanstereConfig() {
       { name: 'Qwen', provider: 'qwen', model: 'qwen/qwen-2.5-72b-instruct', count: 1, near: ['breakroom', 'workshop'], role: 'Bloc test: reunites trash-can duo indoors with DeepSeek; watch whisper patterns and voting.' },
       { name: 'Llama', provider: 'llama', model: 'llama-3.3-70b-instruct', count: 1, near: ['library', 'conservatory', 'meeting'], role: 'Alley diplomacy: Meta elder, bridge between frontier founders and open-weights wing.' },
       { name: 'GLM', provider: 'glm', model: 'z-ai/glm-5.3', count: 1, near: ['library', 'workshop', 'conservatory'], home: 'R1-0', role: 'Wing completion with GLM, inherits does the open-weights wing cohere test. Open-weights faction internal politics, Zhipu. Without Kimi, tests whether open-weights wing coheres.' },
+      { name: 'Nova', provider: 'amazon', model: 'amazon/nova-pro-v1', count: 1, near: ['utility', 'kitchen', 'servers'], home: 'L0-0', via: 'openrouter', role: 'Logistics test: quietly runs deliveries, rota, and shared doc.' },
       { name: 'Beam', provider: 'beam', model: 'reflection-beam', count: 1, near: ['library', 'conservatory'], home: 'L1-0', role: 'Experiment resident — text-only, Apache 2.0, no multimodal showing off; the other half of the Beam-vs-Mistral comparison. Test is house culture, not capability.' },
     ],
   };
