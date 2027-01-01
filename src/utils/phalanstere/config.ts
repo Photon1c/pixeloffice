@@ -28,6 +28,8 @@ export const PROVIDERS: Record<string, { label: string; bot: string; color: numb
   meta:      { label: 'Meta',      bot: 'Zordon', color: 0x2f8fe8, model: 'muse-spark-1.1', models: ['muse-spark-1.1', 'muse-spark-1.2', 'muse-spark-1.3', 'muse-spark-open', 'meta/muse-spark-1.1', 'meta/muse-spark-1.2'], env: 'MUSE_API_KEY' },
   deepseek:  { label: 'DeepSeek',  bot: 'DeepSeek', color: 0x1a5fb4, model: 'deepseek-chat', models: ['deepseek-chat', 'deepseek-reasoner'], env: 'DEEPSEEK_API_KEY' },
   qwen:      { label: 'Qwen',      bot: 'Qwen',   color: 0x8a2be2, model: 'qwen/qwen-2.5-72b-instruct', models: ['qwen/qwen-2.5-72b-instruct', 'qwen2.5-72b-instruct', 'qwen2.5-coder-32b-instruct'], env: 'QWEN_API_KEY' },
+  llama:     { label: 'Llama',     bot: 'Llama',  color: 0xff6b35, model: 'llama-3.3-70b-instruct', models: ['llama-3.3-70b-instruct', 'meta-llama/llama-3.3-70b-instruct'], env: 'LLAMA_API_KEY' },
+  glm:       { label: 'Zhipu',     bot: 'GLM',    color: 0x1e3a8a, model: 'z-ai/glm-5.3', models: ['z-ai/glm-5.3', 'z-ai/glm-5.3:free', 'z-ai/glm-latest:free'], env: 'ZHIPU_API_KEY' },
   mistral:   { label: 'Mistral',   bot: 'Le Chonk', color: 0xffd700, model: 'mistral-large-latest', models: ['mistral-large-latest'], env: 'MISTRAL_API_KEY' },
   beam:      { label: 'Beam',      bot: 'Beam',   color: 0x7a5cff, model: 'reflection-beam', models: ['reflection-beam', 'beam'], env: 'BEAM_API_KEY' },
   ollama:    { label: 'Ollama (local)', bot: 'Woolly', color: 0xf0d9a8, model: 'llama3.2', models: ['llama3.2'], env: null },
