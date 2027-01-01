@@ -29,6 +29,7 @@ export const PROVIDERS: Record<string, { label: string; bot: string; color: numb
   deepseek:  { label: 'DeepSeek',  bot: 'DeepSeek', color: 0x1a5fb4, model: 'deepseek-chat', models: ['deepseek-chat', 'deepseek-reasoner'], env: 'DEEPSEEK_API_KEY' },
   qwen:      { label: 'Qwen',      bot: 'Qwen',   color: 0x8a2be2, model: 'qwen2.5-72b-instruct', models: ['qwen2.5-72b-instruct'], env: 'QWEN_API_KEY' },
   mistral:   { label: 'Mistral',   bot: 'Le Chonk', color: 0xffd700, model: 'mistral-large-latest', models: ['mistral-large-latest'], env: 'MISTRAL_API_KEY' },
+  beam:      { label: 'Beam',      bot: 'Beam',   color: 0x7a5cff, model: 'reflection-beam', models: ['reflection-beam', 'beam'], env: 'BEAM_API_KEY' },
   ollama:    { label: 'Ollama (local)', bot: 'Woolly', color: 0xf0d9a8, model: 'llama3.2', models: ['llama3.2'], env: null },
   custom:    { label: 'Custom endpoint', bot: 'Lantern', color: 0xe86fa0, model: 'my-model', models: [], env: 'CUSTOM_API_KEY' },
   openrouter: { label: 'OpenRouter', bot: 'Atlas', color: 0x7c6cf2, model: '', models: [], env: 'OPENROUTER_API_KEY' },
