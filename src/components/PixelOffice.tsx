@@ -669,7 +669,7 @@ export default function PixelOffice({ config = {} }: PixelOfficeProps) {
       return;
     }
     try {
-      const raw = examplePhalanstereRaw();
+      const raw = examplePhalanstereConfig();
       const layout = phalanstereToPixelOfficeRooms(raw);
       setPhalanstereLayout(layout);
       const pixAgents = phalanstereAgentsToPixelAgents(layout.agents, layout.rooms);
